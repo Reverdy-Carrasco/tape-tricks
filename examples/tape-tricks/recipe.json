@@ -1,0 +1,64 @@
+{
+  "name": "tape tricks",
+  "version": 1,
+  "interface": 1,
+  "build": "build_r6_tape_tricks",
+  "sources": [
+    "examples/tape-tricks/tricks.s",
+    "examples/tape-tricks/tricks.cpp",
+    "examples/tape-tricks/tape-tricks_card.s",
+    "examples/tape-tricks/tape-tricks_table.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null,
+  "card": {
+    "level": 6,
+    "frame": null,
+    "pick": null,
+    "pictures": false,
+    "input": null,
+    "asks": [
+      {
+        "kind": "options",
+        "name": "tape-tricks",
+        "changed": null,
+        "open": null,
+        "options": [
+          {
+            "name": "S4 BREAK",
+            "choices": [
+              "STOCK",
+              "FREE"
+            ],
+            "first": 0,
+            "category": "packs"
+          },
+          {
+            "name": "S5 REVERSE",
+            "choices": [
+              "STOCK",
+              "IN TIME"
+            ],
+            "first": 0,
+            "category": "packs"
+          },
+          {
+            "name": "S6 CHOP",
+            "choices": [
+              "STOCK",
+              "IN TIME"
+            ],
+            "first": 0,
+            "category": "packs"
+          }
+        ]
+      }
+    ]
+  }
+}

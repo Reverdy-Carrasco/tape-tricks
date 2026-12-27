@@ -1,0 +1,117 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-tape-tricks",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "Les sept places de tape tricks v1. Aucun octet du firmware dans ce fichier."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x11a08110",
+   "length": 8,
+   "sum": "0x11e7d681",
+   "group": "tape-tricks",
+   "name": "Le pilote audio de la cassette, une fois par bloc : l'appel qui donne la vitesse."
+  },
+  {
+   "address": "0x8c0c1b0c",
+   "length": 8,
+   "sum": "0x6c6d80a2",
+   "group": "tape-tricks",
+   "name": "Break enfonce : la position de depart est notee."
+  },
+  {
+   "address": "0x8c0c1fe0",
+   "length": 8,
+   "sum": "0x8263e18e",
+   "group": "tape-tricks",
+   "name": "Break relache : lecture de la position ou reprendre."
+  },
+  {
+   "address": "0x8c0c3a18",
+   "length": 8,
+   "sum": "0x4aba374a",
+   "group": "tape-tricks",
+   "name": "Reverse enfonce : lecture de l'etat du transport."
+  },
+  {
+   "address": "0x8c0c3ab4",
+   "length": 8,
+   "sum": "0x2eb755a0",
+   "group": "tape-tricks",
+   "name": "Reverse relache : le retour au sens d'origine et la fin de la fonction."
+  },
+  {
+   "address": "0x8c0c201a",
+   "length": 8,
+   "sum": "0x969f2054",
+   "group": "tape-tricks",
+   "name": "Chop enfonce : l'octet de la touche tenue."
+  },
+  {
+   "address": "0x8c0c1ada",
+   "length": 8,
+   "sum": "0xc0c587d2",
+   "group": "tape-tricks",
+   "name": "Chop relache : l'octet de la touche tenue."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "examples/tape-tricks/tape-tricks_table.s",
+   "part": "tape tricks",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x11a08110",
+     "form": "call",
+     "target": "op1f_tt_block",
+     "does": "Fait avancer la position dans le temps, puis donne la vitesse."
+    },
+    {
+     "address": "0x8c0c1b0c",
+     "form": "call",
+     "target": "op1f_tt_break_down",
+     "does": "Note aussi l'appui."
+    },
+    {
+     "address": "0x8c0c1fe0",
+     "form": "call",
+     "target": "op1f_tt_break_up",
+     "does": "Choisit la position selon le reglage."
+    },
+    {
+     "address": "0x8c0c3a18",
+     "form": "call",
+     "target": "op1f_tt_reverse_down",
+     "does": "Note l'appui avant le changement de sens."
+    },
+    {
+     "address": "0x8c0c3ab4",
+     "form": "call",
+     "target": "op1f_tt_reverse_up",
+     "does": "Fait l'appel, puis reprend dans le temps."
+    },
+    {
+     "address": "0x8c0c201a",
+     "form": "call",
+     "target": "op1f_tt_chop_down",
+     "does": "Note l'appui, puis ecrit l'octet."
+    },
+    {
+     "address": "0x8c0c1ada",
+     "form": "call",
+     "target": "op1f_tt_chop_up",
+     "does": "Ecrit l'octet, puis reprend dans le temps."
+    }
+   ]
+  }
+ ]
+}
