@@ -40,7 +40,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 1, 27 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Its code comes from tape operations 33, which was validated on the unit; the choice per key is new.
+**Version 1, 27 December 2026. Validated on a real OP-1 Field**, after tests in the [op1emu](https://github.com/atticusmas/op1emu) emulator. Its code comes from tape operations 33; the choice per key is new.
 
 Checked in the emulator:
 
