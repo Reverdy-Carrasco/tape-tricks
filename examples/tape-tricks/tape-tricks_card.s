@@ -21,7 +21,7 @@ op1f_card_tape_tricks_level:
 .global op1f_card_tape_tricks
 .type op1f_card_tape_tricks, STT_OBJECT
 op1f_card_tape_tricks:
-    .long 0x44524143, 64, 6, 1
+    .long 0x44524143, 64, 6, 2
     .ascii "tape tricks"
     .fill 5, 1, 0
     .long 0

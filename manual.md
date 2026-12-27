@@ -36,4 +36,4 @@ While the tape plays, hold `6`.
 - With several keys held, the setting of the last one released decides.
 - With reverse or chop on IN TIME, you can also use the arrows while you hold the key.
 - `stop` cancels the return.
-- When the tape is stopped or recording, the three keys work as stock.
+- When the tape is stopped, the three keys work as stock. While you record too, unless the pack out-in is installed.

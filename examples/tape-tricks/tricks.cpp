@@ -12,8 +12,9 @@
 // Plusieurs touches tenues : le temps compte depuis la première, et le réglage de la dernière relâchée décide. Break
 // en STOCK reprend alors lui aussi à notre position si une touche IN TIME a servi : la sienne a suivi le reverse.
 //
-// Seulement pendant la lecture : à l'arrêt et à l'enregistrement, tout reste d'origine. STOP ou une prise pendant
-// l'appui annulent la reprise dans le temps. Les flèches (avance et retour rapides) ne l'annulent pas : la position
+// À l'arrêt, tout reste d'origine. À l'enregistrement aussi, sauf si le pack out-in est là (version 4 ou plus) : avec
+// lui la prise continue tout droit et ne suit plus la tête, les réglages y servent donc comme à la lecture. STOP
+// pendant l'appui annule la reprise dans le temps, une prise aussi quand out-in n'est pas là. Les flèches (avance et retour rapides) ne l'annulent pas : la position
 // continue à la vitesse de lecture, et la reprise attend que touches et flèches soient toutes relâchées. La
 // lecture repart alors à sa place et à sa vitesse, sans l'élan qu'une flèche a pu laisser.
 //
@@ -52,9 +53,12 @@ typedef void (*SetPositionFn)(i32 frame);
 
 enum { BREAK = 1, REVERSE = 2, CHOP = 4 };
 enum { S4_BREAK = 0, S5_REVERSE = 1, S6_CHOP = 2 };         // les réglages ; 0 : d'origine
-enum { PLAYING = 2, WINDING = 3, STATE_PLAY = 8, WIND_SPEED = 0x40000000 };
+enum { RECORDING = 1, PLAYING = 2, WINDING = 3, STATE_PLAY = 8, WIND_SPEED = 0x40000000 };
 
 extern "C" const Op1fCard op1f_card_tape_tricks OP1F_NAMED("op1f_card_tape_tricks");
+
+// Le nom qu'offre out-in quand la prise a sa propre tête.
+extern "C" const char op1f_out_in_heads_1 OP1F_NAMED("op1f_out_in_heads_1") __attribute__((weak));
 
 static volatile u32 held;                     // les touches tenues
 static volatile i32 in_time;         // 1 : `position` avance avec le temps
@@ -68,6 +72,12 @@ extern "C" void tricks_block(i32 speed) asm("op1f_tricks_block");
 extern "C" void tricks_down(u32 trick) asm("op1f_tricks_down");
 extern "C" void tricks_up(u32 trick) asm("op1f_tricks_up");
 extern "C" i32 tricks_break_up() asm("op1f_tricks_break_up");
+
+// La lecture, ou une prise qui ne suit pas la tête.
+static bool plays() {
+    const i32 transport = TRANSPORT;
+    return transport == PLAYING || (transport == RECORDING && &op1f_out_in_heads_1 != 0);
+}
 
 static i32 size_of(i32 speed) { return speed < 0 ? -speed : speed; }
 
@@ -104,12 +114,12 @@ static void resume() {
 // Une fois par bloc, avant que le firmware ne lise la bande.
 void tricks_block(i32 speed) {
     if (!in_time) return;
-    if (TRANSPORT != PLAYING && TRANSPORT != WINDING) {
+    if (!plays() && TRANSPORT != WINDING) {
         in_time = 0;
         return;
     }
     // Tout est relâché. La vitesse d'une flèche est remplacée juste après l'état du transport : l'attendre.
-    if (!held && TRANSPORT == PLAYING && size_of(TARGET_SPEED) != WIND_SPEED) {
+    if (!held && plays() && size_of(TARGET_SPEED) != WIND_SPEED) {
         resume();
         return;
     }
@@ -154,7 +164,7 @@ void tricks_down(u32 trick) {
     // `in_time` sans touche tenue : une flèche l'est encore, le temps continue.
     if (first && !in_time) {
         timed = 0;
-        if (kept && (TRANSPORT == PLAYING || winding)) {
+        if (kept && (plays() || winding)) {
             position = HEAD;
             loop = LOOP_ENGAGED;
             ahead = 0;
@@ -162,7 +172,7 @@ void tricks_down(u32 trick) {
         }
     }
     timed |= kept & trick;
-    if (trick == BREAK) from_head = is_set(S4_BREAK) && TRANSPORT == PLAYING;
+    if (trick == BREAK) from_head = is_set(S4_BREAK) && plays();
 }
 
 // Reverse ou chop relâché, le firmware ayant fini son propre travail. La dernière touche décide : IN TIME,
@@ -181,7 +191,7 @@ i32 tricks_break_up() {
         at = MOVE_ASKED >= 0 ? MOVE_ASKED << 6 : resume_at(HEAD, LOOP_ENGAGED);
         if (last) in_time = 0;
     } else if (last && in_time && timed) {
-        if (TRANSPORT == PLAYING) {
+        if (plays()) {
             CHOPPING = 0;
             at = resume_at(position, loop);
             in_time = 0;

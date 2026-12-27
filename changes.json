@@ -1,3 +1,4 @@
 {"changes": [
+  {"version": 2, "date": "2026-12-27", "items": ["With out-in 4 or later, the settings also apply while you record."]},
   {"version": 1, "date": "2026-12-27", "items": ["Choose where the tape resumes after break, reverse and chop, key by key."]}
 ]}

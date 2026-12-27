@@ -67,7 +67,7 @@ op1f_tt_reverse_down:
     RTS;
 .size op1f_tt_reverse_down, .-op1f_tt_reverse_down
 
-/* 0x8c0c3ab4 : CALL 0x8c0c3888; UNLINK (reverse relâché). UNLINK rend l'adresse de retour : on finit la fonction ici. */
+/* 0x8c0c3ab4 (reverse relâché). La fin de la fonction du firmware est dans la place : on la termine ici. */
 .global op1f_tt_reverse_up
 .type op1f_tt_reverse_up, STT_FUNC
 op1f_tt_reverse_up:

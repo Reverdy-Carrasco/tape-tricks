@@ -21,3 +21,5 @@ IN TIME keeps a position of its own and moves it with the same firmware routine.
 - **Several keys.** If reverse or chop is on IN TIME, the position starts with the first key pressed, whichever it is. The last key released decides: on IN TIME the tape goes to that position, on STOCK it stays where the firmware left it. Break on STOCK also goes to that position if an IN TIME key was used meanwhile, because reverse drags the firmware's own copy along.
 
 FREE gives break the head's current position instead of the in-time one.
+
+During a recording, the pack stays out of the way unless out-in offers the name `op1f_out_in_heads_1`: without it, the recording would follow every jump of the head.

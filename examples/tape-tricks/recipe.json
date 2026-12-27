@@ -1,6 +1,6 @@
 {
   "name": "tape tricks",
-  "version": 1,
+  "version": 2,
   "interface": 1,
   "build": "build_r6_tape_tricks",
   "sources": [
