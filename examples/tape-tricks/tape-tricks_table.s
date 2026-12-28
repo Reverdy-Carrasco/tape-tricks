@@ -17,6 +17,12 @@ op1f_boot_table:
     .long 0x00000012, 0x8c0c3ab4, op1f_tt_reverse_up, 0x2eb755a0, 0    /* Fait l'appel, puis reprend dans le temps. */
     .long 0x00000012, 0x8c0c201a, op1f_tt_chop_down, 0x969f2054, 0    /* Note l'appui, puis ecrit l'octet. */
     .long 0x00000012, 0x8c0c1ada, op1f_tt_chop_up, 0xc0c587d2, 0    /* Ecrit l'octet, puis reprend dans le temps. */
+    .long 0x00000010, 0x8401063c, op1f_tt_shift_break, 0x4df1f9f6, 0    /* SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON. */
+    .long 0x00000010, 0x84010640, op1f_tt_shift_reverse, 0x4df1f9f6, 0    /* SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON. */
+    .long 0x00000010, 0x84010644, op1f_tt_shift_chop, 0x4df1f9f6, 0    /* SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON. */
+    .long 0x00000010, 0x8400f794, op1f_tt_shift_break, 0x19e1ec06, 0    /* SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON. */
+    .long 0x00000010, 0x8400f798, op1f_tt_shift_reverse, 0x19e1ec06, 0    /* SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON. */
+    .long 0x00000010, 0x8400f79c, op1f_tt_shift_chop, 0x19e1ec06, 0    /* SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

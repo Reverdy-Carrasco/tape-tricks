@@ -1,5 +1,6 @@
-/* tape tricks : les sept stubs. Chacun remplace 8 octets qui commencent et finissent sur une
- * limite d'instruction, et refait ce qu'il remplace.
+/* tape tricks : les stubs. Les sept premiers remplacent 8 octets qui commencent et finissent
+ * sur une limite d'instruction, et refont ce qu'ils remplacent. Les trois derniers sont dans les tables des touches
+ * pressees avec SHIFT.
  */
 .text
 .align 2
@@ -111,3 +112,39 @@ op1f_tt_chop_up:
     RETS = [SP++];
     RTS;
 .size op1f_tt_chop_up, .-op1f_tt_chop_up
+
+/* SHIFT + break, cassette et mixeur. On arrive par un saut, juste apres le LINK du firmware (12 octets au moins pour
+ * les arguments), sans registre empile : la fin est la sienne, qui repond 1. */
+.global op1f_tt_shift_break
+.type op1f_tt_shift_break, STT_FUNC
+op1f_tt_shift_break:
+    R0 = 1;
+    CALL op1f_tricks_shift;
+    UNLINK;
+    R0 = 1;
+    RTS;
+.size op1f_tt_shift_break, .-op1f_tt_shift_break
+
+/* SHIFT + reverse, cassette et mixeur. On arrive par un saut, juste apres le LINK du firmware (12 octets au moins pour
+ * les arguments), sans registre empile : la fin est la sienne, qui repond 1. */
+.global op1f_tt_shift_reverse
+.type op1f_tt_shift_reverse, STT_FUNC
+op1f_tt_shift_reverse:
+    R0 = 2;
+    CALL op1f_tricks_shift;
+    UNLINK;
+    R0 = 1;
+    RTS;
+.size op1f_tt_shift_reverse, .-op1f_tt_shift_reverse
+
+/* SHIFT + chop, cassette et mixeur. On arrive par un saut, juste apres le LINK du firmware (12 octets au moins pour
+ * les arguments), sans registre empile : la fin est la sienne, qui repond 1. */
+.global op1f_tt_shift_chop
+.type op1f_tt_shift_chop, STT_FUNC
+op1f_tt_shift_chop:
+    R0 = 4;
+    CALL op1f_tricks_shift;
+    UNLINK;
+    R0 = 1;
+    RTS;
+.size op1f_tt_shift_chop, .-op1f_tt_shift_chop

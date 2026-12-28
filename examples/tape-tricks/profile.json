@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "Les sept places de tape tricks v1. Aucun octet du firmware dans ce fichier."
+  "Les treize places de tape tricks v3. Aucun octet du firmware dans ce fichier."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -60,6 +60,48 @@
    "sum": "0xc0c587d2",
    "group": "tape-tricks",
    "name": "Chop relache : l'octet de la touche tenue."
+  },
+  {
+   "address": "0x8401063c",
+   "length": 4,
+   "sum": "0x4df1f9f6",
+   "group": "tape-tricks",
+   "name": "Table des touches avec SHIFT : S4, cassette. A l'origine, rien."
+  },
+  {
+   "address": "0x84010640",
+   "length": 4,
+   "sum": "0x4df1f9f6",
+   "group": "tape-tricks",
+   "name": "Table des touches avec SHIFT : S5, cassette. A l'origine, rien."
+  },
+  {
+   "address": "0x84010644",
+   "length": 4,
+   "sum": "0x4df1f9f6",
+   "group": "tape-tricks",
+   "name": "Table des touches avec SHIFT : S6, cassette. A l'origine, rien."
+  },
+  {
+   "address": "0x8400f794",
+   "length": 4,
+   "sum": "0x19e1ec06",
+   "group": "tape-tricks",
+   "name": "Table des touches avec SHIFT : S4, mixeur. A l'origine, rien."
+  },
+  {
+   "address": "0x8400f798",
+   "length": 4,
+   "sum": "0x19e1ec06",
+   "group": "tape-tricks",
+   "name": "Table des touches avec SHIFT : S5, mixeur. A l'origine, rien."
+  },
+  {
+   "address": "0x8400f79c",
+   "length": 4,
+   "sum": "0x19e1ec06",
+   "group": "tape-tricks",
+   "name": "Table des touches avec SHIFT : S6, mixeur. A l'origine, rien."
   }
  ],
  "image": [],
@@ -110,6 +152,42 @@
      "form": "call",
      "target": "op1f_tt_chop_up",
      "does": "Ecrit l'octet, puis reprend dans le temps."
+    },
+    {
+     "address": "0x8401063c",
+     "form": "word",
+     "target": "op1f_tt_shift_break",
+     "does": "SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON."
+    },
+    {
+     "address": "0x84010640",
+     "form": "word",
+     "target": "op1f_tt_shift_reverse",
+     "does": "SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON."
+    },
+    {
+     "address": "0x84010644",
+     "form": "word",
+     "target": "op1f_tt_shift_chop",
+     "does": "SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON."
+    },
+    {
+     "address": "0x8400f794",
+     "form": "word",
+     "target": "op1f_tt_shift_break",
+     "does": "SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON."
+    },
+    {
+     "address": "0x8400f798",
+     "form": "word",
+     "target": "op1f_tt_shift_reverse",
+     "does": "SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON."
+    },
+    {
+     "address": "0x8400f79c",
+     "form": "word",
+     "target": "op1f_tt_shift_chop",
+     "does": "SHIFT + touche : le trick au reglage oppose, si SHIFT+TRICKS est sur ON."
     }
    ]
   }

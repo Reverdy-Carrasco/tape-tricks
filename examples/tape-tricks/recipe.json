@@ -1,6 +1,6 @@
 {
   "name": "tape tricks",
-  "version": 2,
+  "version": 3,
   "interface": 1,
   "build": "build_r6_tape_tricks",
   "sources": [
@@ -53,6 +53,15 @@
             "choices": [
               "STOCK",
               "IN TIME"
+            ],
+            "first": 0,
+            "category": "packs"
+          },
+          {
+            "name": "SHIFT+TRICKS",
+            "choices": [
+              "OFF",
+              "ON"
             ],
             "first": 0,
             "category": "packs"

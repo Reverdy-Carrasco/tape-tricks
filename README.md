@@ -1,10 +1,12 @@
 # tape tricks
 
-An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3): choose where the tape resumes after the tape tricks, key by key. **By default, everything works as stock.**
+**Customize the tape tricks: stay in time while playing, or not. Hold SHIFT for the other way. All in a menu, as stock by default.**
+
+An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3). The tape tricks are number keys 4 (break), 5 (reverse) and 6 (chop).
 
 | By default: as stock | With the options on |
 |---|---|
-| ![TAPE TRICKS menu by default: S4 BREAK, S5 REVERSE and S6 CHOP on STOCK](docs/images/menu-default.png) | ![TAPE TRICKS menu with options on: S4 BREAK FREE, S5 REVERSE IN TIME, S6 CHOP IN TIME](docs/images/menu-options-on.png) |
+| ![TAPE TRICKS menu by default: S4 BREAK, S5 REVERSE and S6 CHOP on STOCK](docs/images/menu-default.png) | ![TAPE TRICKS menu with options on: S4 BREAK FREE, S5 REVERSE IN TIME, S6 CHOP IN TIME, SHIFT+TRICKS ON](docs/images/menu-options-on.png) |
 
 *Captured in the op1emu emulator.*
 
@@ -14,15 +16,17 @@ It was the TAPE TRICKS setting of [tape operations](https://github.com/Reverdy-C
 
 SHIFT + COM, then T1, PACKS, TAPE TRICKS. Settings are kept after a restart. They apply when you release number keys 4, 5 and 6 during playback.
 
-| Setting | STOCK (default) | Other choice |
+| Setting | Default | Other choice |
 |---|---|---|
 | **S4 BREAK** | As stock: in time | **FREE**: where the head is, after its inertia or a move with the blue knob |
 | **S5 REVERSE** | As stock: where reverse took the head | **IN TIME** |
 | **S6 CHOP** | As stock: near where you pressed, once the current repeat ends | **IN TIME**, at once |
+| **SHIFT+TRICKS** | OFF, as stock: SHIFT with these keys does nothing | **ON**: SHIFT + 4, 5 or 6 does the trick with the other choice of its setting |
 
 "In time" means where the tape would be if you had not touched it, loop included.
 
 - With reverse or chop on IN TIME, you can also use the arrows (rewind and forward) while holding the key. Once every key is released, the tape resumes in time and at normal speed.
+- SHIFT counts when the key goes down: you can release it at once. It works while the tape plays, on the tape and mixer screens.
 - With several keys held, the setting of the last one released decides. Time counts from the first one pressed.
 - If an arrow was pressed first, time counts from where the head is when the trick key goes down.
 - STOP while holding a trick cancels the return.
@@ -41,7 +45,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 2, 27 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 3, 29 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 
@@ -51,7 +55,8 @@ Checked in the emulator:
 - recording with out-in 4: the settings apply, with no drift on IN TIME;
 - recording without out-in: the three keys work as stock; STOP during a trick cancels the return;
 - default settings: the three keys behave as without the pack;
-- running alongside tape operations 34.
+- SHIFT+TRICKS: SHIFT gives the same result as the other setting, on each key; with it off, SHIFT does nothing;
+- running alongside tape operations, out-in and 8 tracks.
 
 Not checked: an external clock, and other packs that change the tape.
 

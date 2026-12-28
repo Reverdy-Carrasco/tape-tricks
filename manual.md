@@ -1,8 +1,8 @@
 # tape tricks
 
-Choose where the tape resumes when you release break, reverse and chop. By default, everything works as stock.
+Customize the tape tricks: stay in time while playing, or not. Hold SHIFT for the other way. All in a menu, as stock by default.
 
-![The settings: S4 BREAK on FREE, S5 REVERSE and S6 CHOP on IN TIME](docs/images/menu-settings.png)
+![The settings: S4 BREAK on FREE, S5 REVERSE and S6 CHOP on IN TIME, SHIFT+TRICKS on ON](docs/images/menu-settings.png)
 
 ## Choose the settings
 
@@ -10,26 +10,20 @@ Choose where the tape resumes when you release break, reverse and chop. By defau
 
 Pick PACKS, then TAPE TRICKS. Your choices are kept after a restart.
 
-## S4 BREAK
+## The three keys
 
-While the tape plays, hold `4`.
+While the tape plays, hold a key, then release it.
 
-- **STOCK**: the tape resumes in time.
-- **FREE**: it resumes where the head is. Turn `blue` while you hold `4` to choose the spot.
+- **S4 BREAK** (`4`): STOCK stays in time. FREE resumes where the tape stopped, or where you turn it with `blue`.
+- **S5 REVERSE** (`5`): STOCK resumes where reverse took the tape. IN TIME stays in time.
+- **S6 CHOP** (`6`): STOCK resumes near where you pressed. IN TIME stays in time.
 
-## S5 REVERSE
+"In time" means as if you had not touched the tape.
 
-While the tape plays, hold `5`.
+## SHIFT+TRICKS
 
-- **STOCK**: the tape resumes where reverse took it.
-- **IN TIME**: it resumes as if you had not touched it.
-
-## S6 CHOP
-
-While the tape plays, hold `6`.
-
-- **STOCK**: the tape resumes near where you pressed, once the repeat ends.
-- **IN TIME**: it resumes at once, as if you had not touched it.
+- **OFF**: `shift` does nothing with these keys, as stock.
+- **ON**: `shift` + `4`, `5` or `6` does the trick the other way. You can release `shift` once the key is down.
 
 ## Good to know
 
