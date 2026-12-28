@@ -41,7 +41,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 2, 27 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 1, without the settings while recording, was validated on the unit.
+**Version 2, 27 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 
