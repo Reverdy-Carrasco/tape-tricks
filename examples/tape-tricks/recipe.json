@@ -1,6 +1,6 @@
 {
   "name": "tape tricks",
-  "version": 3,
+  "version": 6,
   "interface": 1,
   "build": "build_r6_tape_tricks",
   "sources": [
@@ -33,16 +33,16 @@
           {
             "name": "S4 BREAK",
             "choices": [
-              "STOCK",
-              "FREE"
+              "FREE",
+              "IN TIME"
             ],
-            "first": 0,
+            "first": 1,
             "category": "packs"
           },
           {
             "name": "S5 REVERSE",
             "choices": [
-              "STOCK",
+              "FREE",
               "IN TIME"
             ],
             "first": 0,
@@ -51,7 +51,7 @@
           {
             "name": "S6 CHOP",
             "choices": [
-              "STOCK",
+              "FREE",
               "IN TIME"
             ],
             "first": 0,

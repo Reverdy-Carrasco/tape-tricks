@@ -4,13 +4,16 @@
 // audio l'avance à chaque bloc (0x8f020208, avec le retour de boucle), et la lecture y saute au relâchement.
 // Reverse et chop n'en ont pas : la lecture repart de là où ils ont laissé la tête.
 //
-//   S4 BREAK     STOCK : ce qui précède. FREE : reprend là où est la tête au relâchement, après son inertie ou là
-//                où l'encodeur bleu l'a menée.
-//   S5 REVERSE   STOCK : ce qui précède. IN TIME : reprend dans le temps, à une position à nous, avancée par la
-//   S6 CHOP      même fonction du firmware, au sens de lecture d'avant l'appui.
+//   S4 BREAK     IN TIME (par défaut) : reprend dans le temps, même après une flèche. FREE : reprend là où est la tête au
+//                relâchement, après son inertie ou là où l'encodeur bleu ou une flèche l'a menée.
+//   S5 REVERSE   FREE (par défaut) : comme à l'origine. IN TIME : reprend dans le temps, à une position à nous, avancée
+//   S6 CHOP      par la même fonction du firmware, au sens de lecture d'avant l'appui.
 //
-// Plusieurs touches tenues : le temps compte depuis la première, et le réglage de la dernière relâchée décide. Break
-// en STOCK reprend alors lui aussi à notre position si une touche IN TIME a servi : la sienne a suivi le reverse.
+// Break tenu, le firmware freine la bande jusqu'à l'arrêt : une flèche ne la fait pas bouger, mais sa vitesse passe
+// dans la position dans le temps, qui devient fausse. Ici, la flèche entraîne la bande tant qu'elle est tenue, puis
+// break la freine à nouveau ; la position garde la vitesse de lecture.
+//
+// Plusieurs touches tenues : le temps compte depuis la première, et le réglage de la dernière relâchée décide.
 //
 //   SHIFT+TRICKS OFF : SHIFT + touche ne fait rien, comme à l'origine. ON : elle fait le trick au réglage opposé à celui
 //                du menu, pendant la lecture. SHIFT est lu à l'appui ; le relâcher ensuite ne change rien.
@@ -36,6 +39,7 @@ typedef unsigned char u8;
 #define CHOPPING     (*(volatile u8*)0x11905a2du)          // tombe à 0 à la fin du segment après le relâchement
 #define BREAK_TIME   (*(volatile i32*)0x11905a48u)         // la position dans le temps de break
 #define TARGET_SPEED (*(volatile i32*)0x11905a58u)         // signée
+#define FORWARD      (*(const volatile u8*)0x848ce524u)    // le sens résultant, reverse tenu compris ; 1 : avant
 #define PLAY_REVERSE (*(const volatile u8*)0x849a8b65u)    // lecture lancée par SHIFT+PLAY
 #define LOOP_ENGAGED (*(volatile u8*)0x11905a4eu)
 #define LOOP_IN      (*(const volatile i32*)0x84c62220u)   // frames
@@ -59,8 +63,9 @@ typedef void (*DownFn)();
 #define STOCK_SET_POSITION ((SetPositionFn)0x8f01ff94u)
 
 enum { BREAK = 1, REVERSE = 2, CHOP = 4 };
-enum { S4_BREAK = 0, S5_REVERSE = 1, S6_CHOP = 2, SHIFT_TRICKS = 3 };         // les réglages ; 0 : d'origine
-enum { RECORDING = 1, PLAYING = 2, WINDING = 3, STATE_PLAY = 8, WIND_SPEED = 0x40000000 };
+enum { S4_BREAK = 0, S5_REVERSE = 1, S6_CHOP = 2, SHIFT_TRICKS = 3 };         // S4, S5, S6 : 0 est FREE, 1 est IN TIME
+enum { RECORDING = 1, PLAYING = 2, WINDING = 3, STATE_PLAY = 8, WIND_SPEED = 0x40000000,
+       WIND_RAMP = 0x0147ae14 };     // l'élan que le pilote donne à une flèche, sans break
 
 extern "C" const Op1fCard op1f_card_tape_tricks OP1F_NAMED("op1f_card_tape_tricks");
 
@@ -78,6 +83,7 @@ static u32 shifted;                  // la touche que SHIFT + touche est en trai
 static bool from_head;               // break, enfoncé en FREE, reprendra à la tête
 
 extern "C" void tricks_block(i32 speed) asm("op1f_tricks_block");
+extern "C" void tricks_brake(i32* speed, i32* ramp, i32 target, u32 standing) asm("op1f_tricks_brake");
 extern "C" void tricks_down(u32 trick) asm("op1f_tricks_down");
 extern "C" void tricks_up(u32 trick) asm("op1f_tricks_up");
 extern "C" void tricks_shift(u32 trick) asm("op1f_tricks_shift");
@@ -162,7 +168,24 @@ void tricks_block(i32 speed) {
     TRAVEL[1] = size;
 }
 
-// Une réponse négative est une erreur : comme à l'origine, le choix par défaut.
+// Une fois par bloc, break tenu : le firmware avance sa position dans le temps et vise l'arrêt. Une flèche tenue, la
+// position avance à la vitesse de lecture, et la bande vise celle de la flèche.
+void tricks_brake(i32* speed, i32* ramp, i32 target, u32 standing) {
+    if (!winding()) {
+        STOCK_KEEP_TIME(speed, ramp, target, standing);
+        return;
+    }
+    const i32 wind = TARGET_SPEED;   // 0 aux bouts de la cassette, ou les deux flèches tenues
+    i32 play = playing_speed(target);
+    if (!FORWARD) play = -play;
+    TARGET_SPEED = play;             // son signe choisit le bord où la boucle reprend
+    STOCK_KEEP_TIME(speed, ramp, play, 0);
+    TARGET_SPEED = wind;
+    *speed = wind;
+    *ramp = WIND_RAMP;
+}
+
+// Une réponse négative est une erreur : le choix par défaut, 0 ici, IN TIME pour S4 BREAK.
 static bool is_set(i32 option) { return op1f_option(&op1f_card_tape_tricks, option) == 1; }
 
 void tricks_down(u32 trick) {
@@ -171,14 +194,14 @@ void tricks_down(u32 trick) {
         in_time = 0;
     }
     const u32 opposite = shifted & trick;
-    const u32 kept = (is_set(S5_REVERSE) ? REVERSE : 0) | (is_set(S6_CHOP) ? CHOP : 0);
-    const u32 keep = (kept ^ opposite) & trick & (REVERSE | CHOP);
+    const u32 kept = (op1f_option(&op1f_card_tape_tricks, S4_BREAK) != 0 ? BREAK : 0) | (is_set(S5_REVERSE) ? REVERSE : 0) | (is_set(S6_CHOP) ? CHOP : 0);
+    const u32 keep = (kept ^ opposite) & trick;
     const bool first = !held;
     held |= trick;                   // d'abord : le pilote audio ne conclut plus
     // `in_time` sans touche tenue : une flèche l'est encore, le temps continue.
     if (first && !in_time) {
         timed = 0;
-        // Avec SHIFT+TRICKS, une touche STOCK peut être suivie d'une autre IN TIME : le temps compte dès la première.
+        // Avec SHIFT+TRICKS, une touche FREE peut être suivie d'une autre IN TIME : le temps compte dès la première.
         if ((kept || is_set(SHIFT_TRICKS)) && (plays() || winding())) {
             position = HEAD;
             loop = LOOP_ENGAGED;
@@ -188,7 +211,7 @@ void tricks_down(u32 trick) {
     }
     timed |= keep;
     keeps = (keeps & ~trick) | keep;
-    if (trick == BREAK) from_head = (is_set(S4_BREAK) != (opposite != 0)) && plays();
+    if (trick == BREAK) from_head = !keep && (plays() || winding());
 }
 
 // SHIFT + touche, que le firmware ignore : le même appui que sans SHIFT, au réglage opposé. Le relâchement est le même.
@@ -202,7 +225,7 @@ void tricks_shift(u32 trick) {
 }
 
 // Reverse ou chop relâché, le firmware ayant fini son propre travail. La dernière touche décide : IN TIME,
-// tricks_block reprend au bloc suivant ; STOCK, la lecture reste où elle est.
+// tricks_block reprend au bloc suivant ; FREE, la lecture reste où elle est.
 void tricks_up(u32 trick) {
     if (held == trick && !(keeps & trick)) in_time = 0;    // avant `held` : le pilote audio conclurait
     held &= ~trick;

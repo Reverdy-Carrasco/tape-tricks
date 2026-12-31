@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "Les treize places de tape tricks v3. Aucun octet du firmware dans ce fichier."
+  "Les quatorze places de tape tricks v6. Aucun octet du firmware dans ce fichier."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -18,6 +18,13 @@
    "sum": "0x11e7d681",
    "group": "tape-tricks",
    "name": "Le pilote audio de la cassette, une fois par bloc : l'appel qui donne la vitesse."
+  },
+  {
+   "address": "0x11a08332",
+   "length": 8,
+   "sum": "0x2690ddb8",
+   "group": "tape-tricks",
+   "name": "Le meme pilote, break tenu : l'appel qui avance la position dans le temps et freine la bande."
   },
   {
    "address": "0x8c0c1b0c",
@@ -116,6 +123,12 @@
      "form": "call",
      "target": "op1f_tt_block",
      "does": "Fait avancer la position dans le temps, puis donne la vitesse."
+    },
+    {
+     "address": "0x11a08332",
+     "form": "call",
+     "target": "op1f_tricks_brake",
+     "does": "Break tenu et une fleche : la fleche entraine la bande, la position dans le temps garde la vitesse de lecture."
     },
     {
      "address": "0x8c0c1b0c",

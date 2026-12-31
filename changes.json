@@ -1,4 +1,5 @@
 {"changes": [
+  {"version": 6, "date": "2026-12-31", "items": ["The arrows now move the tape while you hold break. On IN TIME, it still resumes in time.", "The choices are now FREE and IN TIME on every key; STOCK is gone. Break is on IN TIME by default, reverse and chop on FREE.", "Check S4 BREAK after the update: its two choices changed places."]},
   {"version": 3, "date": "2026-12-29", "items": ["New option SHIFT+TRICKS: hold SHIFT to do a trick with its other setting. Off by default."]},
   {"version": 2, "date": "2026-12-27", "items": ["With out-in 4 or later, the settings also apply while you record."]},
   {"version": 1, "date": "2026-12-27", "items": ["Choose where the tape resumes after break, reverse and chop, key by key."]}

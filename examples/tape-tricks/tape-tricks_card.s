@@ -21,7 +21,7 @@ op1f_card_tape_tricks_level:
 .global op1f_card_tape_tricks
 .type op1f_card_tape_tricks, STT_OBJECT
 op1f_card_tape_tricks:
-    .long 0x44524143, 64, 6, 3
+    .long 0x44524143, 64, 6, 6
     .ascii "tape tricks"
     .fill 5, 1, 0
     .long 0
@@ -50,11 +50,11 @@ op1f_card_tape_tricks_ask_0:
     .long 4
     .ascii "S4 BREAK"
     .fill 8, 1, 0
-    .long 513
-    .ascii "STOCK"
-    .fill 3, 1, 0
+    .long 66049
     .ascii "FREE"
     .fill 4, 1, 0
+    .ascii "IN TIME"
+    .fill 1, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
     .fill 8, 1, 0
@@ -64,8 +64,8 @@ op1f_card_tape_tricks_ask_0:
     .ascii "S5 REVERSE"
     .fill 6, 1, 0
     .long 513
-    .ascii "STOCK"
-    .fill 3, 1, 0
+    .ascii "FREE"
+    .fill 4, 1, 0
     .ascii "IN TIME"
     .fill 1, 1, 0
     .fill 8, 1, 0
@@ -77,8 +77,8 @@ op1f_card_tape_tricks_ask_0:
     .ascii "S6 CHOP"
     .fill 9, 1, 0
     .long 513
-    .ascii "STOCK"
-    .fill 3, 1, 0
+    .ascii "FREE"
+    .fill 4, 1, 0
     .ascii "IN TIME"
     .fill 1, 1, 0
     .fill 8, 1, 0

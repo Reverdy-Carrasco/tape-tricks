@@ -14,9 +14,9 @@ Pick PACKS, then TAPE TRICKS. Your choices are kept after a restart.
 
 While the tape plays, hold a key, then release it.
 
-- **S4 BREAK** (`4`): STOCK stays in time. FREE resumes where the tape stopped, or where you turn it with `blue`.
-- **S5 REVERSE** (`5`): STOCK resumes where reverse took the tape. IN TIME stays in time.
-- **S6 CHOP** (`6`): STOCK resumes near where you pressed. IN TIME stays in time.
+- **S4 BREAK** (`4`): IN TIME stays in time. FREE resumes where the tape stopped, or where you move it with `blue` or the arrows.
+- **S5 REVERSE** (`5`): FREE resumes where reverse took the tape. IN TIME stays in time.
+- **S6 CHOP** (`6`): FREE resumes near where you pressed. IN TIME stays in time.
 
 "In time" means as if you had not touched the tape.
 
@@ -28,6 +28,6 @@ While the tape plays, hold a key, then release it.
 ## Good to know
 
 - With several keys held, the setting of the last one released decides.
-- With reverse or chop on IN TIME, you can also use the arrows while you hold the key.
+- You can use the arrows while you hold a key, whatever its setting. During break, they move the tape as `blue` does.
 - `stop` cancels the return.
 - When the tape is stopped, the three keys work as stock. While you record too, unless the pack out-in is installed.

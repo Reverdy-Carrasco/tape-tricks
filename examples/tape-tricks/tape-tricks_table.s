@@ -11,6 +11,7 @@
 .type op1f_boot_table, STT_OBJECT
 op1f_boot_table:
     .long 0x00000011, 0x11a08110, op1f_tt_block, 0x11e7d681, 0    /* Fait avancer la position dans le temps, puis donne la vitesse. */
+    .long 0x00000011, 0x11a08332, op1f_tricks_brake, 0x2690ddb8, 0    /* Break tenu et une fleche : la fleche entraine la bande, la position dans le temps garde la vitesse de lecture. */
     .long 0x00000012, 0x8c0c1b0c, op1f_tt_break_down, 0x6c6d80a2, 0    /* Note aussi l'appui. */
     .long 0x00000012, 0x8c0c1fe0, op1f_tt_break_up, 0x8263e18e, 0    /* Choisit la position selon le reglage. */
     .long 0x00000012, 0x8c0c3a18, op1f_tt_reverse_down, 0x4aba374a, 0    /* Note l'appui avant le changement de sens. */
